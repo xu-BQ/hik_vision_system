@@ -1,0 +1,22 @@
+{
+  "report_generated_at": "2026-12-09T10:24:06.264132+00:00",
+  "duration_sec": 65.358,
+  "frame_count": 416,
+  "detection_message_count": 423,
+  "average_receive_fps": 6.442,
+  "receive_interval_ms": {
+    "count": 415,
+    "mean": 155.22,
+    "min": 71.738,
+    "max": 19948.364
+  },
+  "processing_ms": {
+    "count": 423,
+    "mean": 57.193,
+    "min": 52.649,
+    "max": 75.336
+  },
+  "stream_timeout_sec": 2.0,
+  "stream_timeout_events": 1,
+  "stream_lost_at_exit": false
+}

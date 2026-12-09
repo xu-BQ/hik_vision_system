@@ -1,5 +1,4 @@
 """Small OpenCV ArUco wrapper shared by tests and ROS2 nodes."""
-
 import cv2
 
 
@@ -15,6 +14,14 @@ class ArucoDetector:
             raise ValueError(f"Unknown ArUco dictionary: {dictionary_name}")
 
         self._dictionary = cv2.aruco.getPredefinedDictionary(dictionary_id)
+        self._detector = None
+
+        if hasattr(cv2.aruco, "ArucoDetector"):
+            parameters = cv2.aruco.DetectorParameters()
+            self._detector = cv2.aruco.ArucoDetector(
+                self._dictionary,
+                parameters,
+            )
 
     def detect(self, image):
         """Return marker dictionaries plus data needed for debug drawing."""
@@ -28,11 +35,20 @@ class ArucoDetector:
         else:
             raise ValueError(f"Unsupported image shape: {image.shape}")
 
-        corners, ids, _ = cv2.aruco.detectMarkers(gray, self._dictionary)
-        markers = []
+        if self._detector is not None:
+            corners, ids, _ = self._detector.detectMarkers(gray)
+        else:
+            corners, ids, _ = cv2.aruco.detectMarkers(
+                gray,
+                self._dictionary,
+            )
 
+        markers = []
         if ids is not None:
-            for marker_corners, marker_id in zip(corners, ids.reshape(-1)):
+            for marker_corners, marker_id in zip(
+                corners,
+                ids.reshape(-1),
+            ):
                 points = marker_corners.reshape(4, 2)
                 center = points.mean(axis=0)
                 markers.append({

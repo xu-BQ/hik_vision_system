@@ -1,0 +1,26 @@
+[Unit]
+Description=Hikvision ROS2 Vision System
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=sunrise
+Group=sunrise
+WorkingDirectory=/home/sunrise/ros2_ws
+Environment=HOME=/home/sunrise
+Environment=PYTHONUNBUFFERED=1
+Environment=MVCAM_COMMON_RUNENV=/opt/MVS/lib
+Environment=MVCAM_SDK_PATH=/opt/MVS
+Environment=MVCAM_GENICAM_CLPROTOCOL=/opt/MVS/lib/CLProtocol
+Environment=LD_LIBRARY_PATH=/opt/MVS/lib/aarch64:/opt/MVS/bin
+ExecStart=/bin/bash -c 'source /opt/ros/humble/setup.bash && source /home/sunrise/ros2_ws/install/setup.bash && exec ros2 launch hik_vision_system vision_system.launch.py'
+KillSignal=SIGINT
+TimeoutStopSec=20
+Restart=on-failure
+RestartSec=5
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

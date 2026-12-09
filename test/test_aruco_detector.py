@@ -11,7 +11,10 @@ def make_marker_canvas():
     dictionary = cv2.aruco.getPredefinedDictionary(
         cv2.aruco.DICT_4X4_50
     )
-    marker = cv2.aruco.drawMarker(dictionary, 0, 200)
+    if hasattr(cv2.aruco, "drawMarker"):
+        marker = cv2.aruco.drawMarker(dictionary, 0, 200)
+    else:
+        marker = cv2.aruco.generateImageMarker(dictionary, 0, 200)
     canvas = np.full((300, 300), 255, dtype=np.uint8)
     canvas[50:250, 50:250] = marker
     return canvas

@@ -163,6 +163,8 @@ colcon test-result --verbose
 
 - `docs/reports/stream_recovery_report.json`：真实停止并恢复相机的报告。
 - `docs/reports/launch_normal_report.json`：统一 Launch 启动和退出的报告。
+- `docs/reports/rdk_launch_normal_report.json`：RDK 连续运行报告。
+- `docs/reports/rdk_stream_recovery_report.json`：RDK 断流恢复报告。
 
 这些报告保留原始数值，未用于夸大相机帧率或识别稳定性。
 
@@ -171,7 +173,7 @@ colcon test-result --verbose
 - 当前仅适配海康 USB MVS 相机和 Mono8 输出。
 - ROS Header 使用主机时间，不是相机硬件曝光时间戳。
 - 检测结果使用 JSON 字符串，尚未定义自定义 ROS 消息。
-- RDK X3 部署尚未验收。
+- RDK X3 已完成 ARM64 部署、断流恢复及 systemd 重启验收；部署配置假定用户为 sunrise，其他设备需调整路径和用户名。
 - 演示证据采用真实终端截图；截图不替代可复现运行和原始报告。
 
 ## 10. 已验证的简历描述
@@ -180,7 +182,10 @@ colcon test-result --verbose
 1280×1024 Mono8 图像采集及 `sensor_msgs/Image` 发布；使用 OpenCV 完成
 ArUco 标记检测，输出目标 ID、中心像素坐标及处理耗时；实现图像接收
 FPS、消息间隔、断流超时与恢复监测，支持统一 Launch、自动化测试和
-JSON 运行报告。
+JSON 运行报告。完成 RDK X3 ARM64 部署及 systemd 开机启动，兼容
+OpenCV 4.5.4/4.11 ArUco 接口，并优化大图像消息赋值。RDK 连续运行
+报告记录 1074 帧、平均接收 9.206 FPS；断流恢复报告记录 1 次断流，
+退出时已恢复。
 
 ## 11. 演示照片
 
@@ -192,3 +197,8 @@ JSON 运行报告。
 - [监测节点生成的 JSON 报告](docs/images/04_json_report.png)
 
 照片仅用于演示，原始监测数值以 `docs/reports` 中的 JSON 报告为准。
+
+## 12. RDK X3 部署
+
+ARM64 安装、构建、systemd、重启验收和性能排障记录见
+[docs/deploy/RDK_X3.md](docs/deploy/RDK_X3.md)。

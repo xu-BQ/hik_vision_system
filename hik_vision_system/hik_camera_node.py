@@ -1,5 +1,7 @@
 """Publish Mono8 frames from a Hikrobot MVS camera."""
 
+from array import array
+
 import rclpy
 from rclpy.node import Node
 from rclpy.qos import qos_profile_sensor_data
@@ -59,7 +61,7 @@ class HikCameraNode(Node):
         message.encoding = "mono8"
         message.is_bigendian = False
         message.step = frame.shape[1]
-        message.data = frame.tobytes()
+        message.data = array('B', frame.tobytes())
         self._publisher.publish(message)
 
     def destroy_node(self):
