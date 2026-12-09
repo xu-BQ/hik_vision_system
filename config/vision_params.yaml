@@ -1,0 +1,16 @@
+hik_camera_node:
+  ros__parameters:
+    sdk_python_dir: "/opt/MVS/Samples/64/Python/MvImport"
+    device_index: 0
+    frame_id: "camera_optical_frame"
+    grab_timeout_ms: 1000
+
+vision_processor_node:
+  ros__parameters:
+    dictionary_name: "DICT_4X4_50"
+    publish_debug_image: true
+
+vision_monitor_node:
+  ros__parameters:
+    stream_timeout_sec: 2.0
+    report_dir: "~/ros2_ws/reports"
